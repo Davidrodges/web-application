@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Get in touch with Daily Limited Motors. Send us a message, book a test drive, or find our dealership directions.">
+  <title>Daily Limited Motors | Contact Us</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --card: #334155;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(245, 158, 11, 0.2);
+      --radius: 12px;
+      --transition: 0.3s ease;
+    }
+
+    body {
+      font-family: 'Montserrat', 'Segoe UI', Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color var(--transition);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .page-header {
+      padding: 4rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      font-weight: 850;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 40%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .accent-bar {
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      margin: 0.5rem auto 1rem;
+      border-radius: 2px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 2rem 2rem 4rem;
+    }
+
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-info-section {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: var(--radius);
+    }
+
+    .info-card h2 {
+      font-size: 1.4rem;
+      margin-bottom: 1.25rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+
+    .info-item {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-detail {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+    }
+
+    .form-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 23, 42, 0.5);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition);
+      font-family: inherit;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 480px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radio-group-container {
+      margin-bottom: 1.25rem;
+    }
+
+    .radio-group-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .radio-options {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .radio-option input {
+      accent-color: var(--accent);
+    }
+
+    .form-submit-btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 0.85rem;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-top: 0.5rem;
+    }
+
+    .form-submit-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .details-box {
+      margin-top: 1.5rem;
+    }
+
+    details {
+      background: rgba(15, 23, 42, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    summary::after {
+      content: "➕";
+      font-size: 0.7rem;
+    }
+
+    details[open] summary::after {
+      content: "➖";
+    }
+
+    .details-content {
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    .details-content p {
+      margin-bottom: 0.5rem;
+    }
+
+    .map-placeholder-box {
+      width: 100%;
+      height: 250px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: rgba(30, 41, 59, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .map-placeholder-box span {
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      background: #090d16;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1rem;
+      list-style: none;
+    }
+
+    .footer-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    .footer-nav a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="brand-logo">
+      <span>Daily</span> Limited Motors
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </nav>
+
+  <header class="page-header">
+    <h1>Contact Our Showroom</h1>
+    <div class="accent-bar"></div>
+    <p>Have a question or ready to schedule a private viewing? Connect with our representatives today.</p>
+  </header>
+
+  <main>
+    <div class="contact-container">
+      
+      <div class="contact-info-section">
+        <div class="info-card">
+          <h2>Dealership Details</h2>
+          
+          <div class="info-item">
+            <span class="info-label">Address</span>
+            <span class="info-detail">89 Automotive Avenue, Suite 100, Cityside</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">Sales Representative Phone</span>
+            <span class="info-detail">+254 712 345678</span>
+          </div>
+
+          <div class="info-item">
+            <span class="info-label">General Email</span>
+            <span class="info-detail">sales@dailylimitedmotors.com</span>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h2>Showroom Hours</h2>
+          
+          <div class="details-box">
+            <details>
+              <summary>Monday – Friday Hours</summary>
+              <div class="details-content">
+                <p><strong>Opening Hours:</strong> 8:30 AM – 7:00 PM</p>
+                <p><strong>Test Drive Bookings:</strong> Last booking at 6:00 PM</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Saturday Hours</summary>
+              <div class="details-content">
+                <p><strong>Opening Hours:</strong> 9:00 AM – 5:00 PM</p>
+                <p><strong>Test Drive Bookings:</strong> Last booking at 4:00 PM</p>
+              </div>
+            </details>
+
+            <details>
+              <summary>Sunday &amp; Holidays Hours</summary>
+              <div class="details-content">
+                <p><strong>Showroom Closed</strong></p>
+                <p>Online inquiries submitted during these days will be answered first thing Monday morning.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="map-placeholder-box">
+          <p>[ Interactive Route Map Placeholder ]</p>
+          <span>Showroom located adjacent to the Main Ring Road, Exit 24.</span>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Send an Inquiry</h2>
+        <form action="#" method="post" onsubmit="alert('Thank you for contacting Daily Limited Motors. A representative will reach out to you shortly!'); return false;">
+          
+          <div class="form-group">
+            <label for="full-name">Full Name</label>
+            <input type="text" id="full-name" name="name" required placeholder="John Doe">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email-address">Email Address</label>
+              <input type="email" id="email-address" name="email" required placeholder="john@example.com">
+            </div>
+
+            <div class="form-group">
+              <label for="phone-number">Phone Number</label>
+              <input type="tel" id="phone-number" name="phone" placeholder="0712345678">
+            </div>
+          </div>
+
+          <div class="radio-group-container">
+            <span class="radio-group-label">Preferred Contact Method</span>
+            <div class="radio-options">
+              <label class="radio-option">
+                <input type="radio" name="contact-pref" value="email" checked> Email
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="contact-pref" value="phone"> Phone Call
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="contact-pref" value="text"> Text Message
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="vehicle-interest">Interested Vehicle</label>
+            <select id="vehicle-interest" name="vehicle">
+              <option value="general">General Showroom Query</option>
+              <option value="apex-gt">Apex GT V8</option>
+              <option value="summit-awd">Summit AWD</option>
+              <option value="executive-400">Executive 400</option>
+              <option value="horizon-ev">Horizon EV</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message-box">Your Message</label>
+            <textarea id="message-box" name="message" rows="5" required placeholder="Tell us what you are looking for..."></textarea>
+          </div>
+
+          <button type="submit" class="form-submit-btn">Submit Inquiry</button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 <strong>Daily Limited Motors</strong>. All rights reserved.</p>
+    <ul class="footer-nav">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const carParam = urlParams.get('car');
+    if (carParam) {
+      const selectElement = document.getElementById('vehicle-interest');
+      if (carParam === 'Apex-GT') selectElement.value = 'apex-gt';
+      else if (carParam === 'Summit-AWD') selectElement.value = 'summit-awd';
+      else if (carParam === 'Executive-400') selectElement.value = 'executive-400';
+      else if (carParam === 'Horizon-EV') selectElement.value = 'horizon-ev';
+    }
+  </script>
+
+</body>
+</html>

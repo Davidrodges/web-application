@@ -501,7 +501,7 @@
             <label for="vehicle-interest">Interested Vehicle</label>
             <select id="vehicle-interest" name="vehicle">
               <option value="general">General Showroom Query</option>
-              <option value="apex-gt">Apex GT V8</option>
+              <option value="mercedes-c63-s">Mercedes C63 S</option>
               <option value="summit-awd">Summit AWD</option>
               <option value="executive-400">Executive 400</option>
               <option value="horizon-ev">Horizon EV</option>
@@ -534,7 +534,7 @@
     const carParam = urlParams.get('car');
     if (carParam) {
       const selectElement = document.getElementById('vehicle-interest');
-      if (carParam === 'Apex-GT') selectElement.value = 'apex-gt';
+      if (carParam === 'Mercedes-C63-S') selectElement.value = 'mercedes-c63-s';
       else if (carParam === 'Summit-AWD') selectElement.value = 'summit-awd';
       else if (carParam === 'Executive-400') selectElement.value = 'executive-400';
       else if (carParam === 'Horizon-EV') selectElement.value = 'horizon-ev';
